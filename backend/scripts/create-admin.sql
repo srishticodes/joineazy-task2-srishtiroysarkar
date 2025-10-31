@@ -4,11 +4,9 @@
 -- Default credentials:
 --   Email: admin@joineazy.com
 --   Password: Admin123
---
--- IMPORTANT: Change the password after first login in production!
-
 -- The password hash below is for "Admin123"
--- Generated with bcrypt, salt rounds = 10
+-- bcrypt, salt rounds = 10
+
 INSERT INTO users (name, email, password_hash, role, created_at) 
 VALUES (
   'Admin User',
@@ -19,7 +17,7 @@ VALUES (
 )
 ON CONFLICT (email) DO NOTHING;
 
--- Create additional sample users for testing
+-- additional sample users for testing
 
 -- Student 1: student1@joineazy.com / Student123
 INSERT INTO users (name, email, password_hash, role, created_at) 
@@ -63,20 +61,6 @@ ORDER BY created_at DESC;
 -- NOTES:
 -- ============================================
 -- All sample users have the same password for testing: "Admin123" or "Student123"
--- The hash is: $2a$10$rQH7W6C5EQJfHf5z4k5EXOCq7vZ7aK9MzPKY9xZF3kL8WQU7bJH0S
--- 
--- To run this script:
--- 1. docker cp backend/scripts/create-admin.sql joineazy-postgres:/tmp/
--- 2. docker exec -it joineazy-postgres psql -U postgres -d joineazy -f /tmp/create-admin.sql
---
--- Or use Adminer:
--- 1. Open http://localhost:8080
--- 2. Login and go to SQL command
--- 3. Paste and execute this script
---
--- ============================================
--- SECURITY WARNING:
--- ============================================
--- Change default passwords in production!
--- These are for development/testing only.
+-- hash is: $2a$10$rQH7W6C5EQJfHf5z4k5EXOCq7vZ7aK9MzPKY9xZF3kL8WQU7bJH0S
+
 
