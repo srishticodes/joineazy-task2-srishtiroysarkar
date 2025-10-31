@@ -3,10 +3,6 @@
 -- Created: 2025-10-31
 -- Description: Initial schema setup for users, groups, assignments, and related tables
 
--- Enable UUID extension (optional, if you want to use UUIDs instead of SERIAL)
--- CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-
--- Drop tables if they exist (for clean re-runs)
 DROP TABLE IF EXISTS group_assignments CASCADE;
 DROP TABLE IF EXISTS assignments CASCADE;
 DROP TABLE IF EXISTS group_members CASCADE;
@@ -17,9 +13,9 @@ DROP TYPE IF EXISTS user_role;
 -- Create ENUM type for user roles
 CREATE TYPE user_role AS ENUM ('student', 'admin');
 
--- ============================================
+
 -- Table: users
--- ============================================
+
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -32,9 +28,9 @@ CREATE TABLE users (
 -- Index on email for fast lookups
 CREATE INDEX idx_users_email ON users(email);
 
--- ============================================
+
 -- Table: groups
--- ============================================
+
 CREATE TABLE groups (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -51,9 +47,9 @@ CREATE TABLE groups (
 -- Index on creator for queries
 CREATE INDEX idx_groups_created_by_user_id ON groups(created_by_user_id);
 
--- ============================================
+
 -- Table: group_members
--- ============================================
+
 CREATE TABLE group_members (
     id SERIAL PRIMARY KEY,
     group_id INTEGER NOT NULL,
@@ -72,7 +68,7 @@ CREATE TABLE group_members (
         REFERENCES users(id)
         ON DELETE CASCADE,
     
-    -- Ensure a student can only be in a group once
+   
     CONSTRAINT uq_group_student UNIQUE (group_id, student_id)
 );
 
@@ -82,9 +78,9 @@ CREATE INDEX idx_group_members_group_id ON group_members(group_id);
 -- Index on student_id to find all groups a student belongs to
 CREATE INDEX idx_group_members_student_id ON group_members(student_id);
 
--- ============================================
+
 -- Table: assignments
--- ============================================
+
 CREATE TABLE assignments (
     id SERIAL PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
@@ -108,9 +104,9 @@ CREATE INDEX idx_assignments_created_by_admin_id ON assignments(created_by_admin
 -- Index on due_date for sorting and filtering
 CREATE INDEX idx_assignments_due_date ON assignments(due_date);
 
--- ============================================
+
 -- Table: group_assignments
--- ============================================
+
 CREATE TABLE group_assignments (
     id SERIAL PRIMARY KEY,
     group_id INTEGER NOT NULL,
@@ -148,9 +144,9 @@ CREATE INDEX idx_group_assignments_group_id ON group_assignments(group_id);
 -- Index on submission status for filtering
 CREATE INDEX idx_group_assignments_submission_confirmed ON group_assignments(submission_confirmed);
 
--- ============================================
--- Sample Data (Optional - for testing)
--- ============================================
+
+-- Sample Data ( for testing)
+
 
 -- Insert sample admin user
 INSERT INTO users (name, email, password_hash, role) VALUES
@@ -191,15 +187,5 @@ SET submission_confirmed = TRUE,
     confirmed_at = CURRENT_TIMESTAMP 
 WHERE group_id = 1 AND assignment_id = 1;
 
--- ============================================
--- Verification Queries
--- ============================================
 
--- Uncomment to verify the schema
--- SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name;
--- SELECT * FROM users;
--- SELECT * FROM groups;
--- SELECT * FROM group_members;
--- SELECT * FROM assignments;
--- SELECT * FROM group_assignments;
 
